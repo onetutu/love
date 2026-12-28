@@ -1,28 +1,29 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Для Лизы 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.disableVerticalSwipes&&Telegram.WebApp.disableVerticalSwipes()"></script>
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;background:radial-gradient(120% 80% at 50% 0,#4b2a63,#1a1028 70%);background-attachment:fixed;color:#fff3f8;font:500 16px/1.5 Comfortaa,sans-serif;text-align:center;overflow-x:hidden}
+body{min-height:100vh;background:radial-gradient(90% 60% at 50% 30%,#2a1822,#0d090d 75%) fixed #0d090d;color:#eee3da;font:300 17px/1.65 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
-#app{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));max-width:460px;margin:auto}
-h1{font:700 46px/1.05 Caveat,cursive;color:#ffb6d5;text-shadow:0 0 24px #ff5fa288}
-#app>*{animation:pop .7s both cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.85)}}
-img{width:100%;border-radius:22px;box-shadow:0 14px 50px #ff5fa255;transform:rotate(-1.5deg)}
-button{font:700 17px Comfortaa,sans-serif;color:#3a1030;background:#ffb6d5;border:0;border-radius:99px;padding:15px 32px;box-shadow:0 6px 0 #b85a8a;cursor:pointer}
-button:active{transform:translateY(4px);box-shadow:0 2px 0 #b85a8a}
-.env{font-size:120px;animation:beat 1.2s infinite!important;cursor:pointer}
-@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
-.big{font:700 72px/1 Caveat,cursive;font-variant-numeric:tabular-nums}
-.card{width:100%;background:#7b4a8acc;border-radius:22px 22px 6px 22px;padding:16px 20px;animation:pop .6s both}
-.clock{width:100%;background:#ffffff14;border-radius:24px;padding:18px 10px;font-variant-numeric:tabular-nums}
-.clock b{display:block;font:700 34px/1.2 Caveat,cursive;color:#ffb6d5}
-.fly{position:fixed;left:100%;white-space:nowrap;background:#7b4a8a;padding:8px 16px;border-radius:18px 18px 4px 18px;font-size:14px;pointer-events:none;animation:fly linear forwards;z-index:4}
-@keyframes fly{to{transform:translateX(calc(-100vw - 100%))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.fly,canvas{display:none}}
+#app{min-height:100vh;max-width:440px;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:calc(32px + env(safe-area-inset-top)) 26px calc(32px + env(safe-area-inset-bottom))}
+#app>*{animation:in 1.4s both cubic-bezier(.2,.7,.2,1)}
+#app>:nth-child(2){animation-delay:.25s}#app>:nth-child(3){animation-delay:.6s}
+@keyframes in{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+h1{font-weight:300;font-style:italic;font-size:42px;line-height:1.15;color:#f6e9df}
+p{font-size:20px;color:#c9b3ac}
+img{width:100%;border-radius:14px;border:1px solid #d9b99b55;box-shadow:0 30px 70px #000c,0 0 60px #c97b8a22}
+button{font:400 18px "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:#f1dccb;background:transparent;border:1px solid #d9b99b88;border-radius:99px;padding:13px 40px;cursor:pointer;transition:background .4s,color .4s}
+button:active{background:#d9b99b;color:#1a0f14}
+.env{position:relative;width:250px;height:165px;background:#e9ddd0;border-radius:6px;box-shadow:0 30px 70px #000a;cursor:pointer}
+.env::before{content:"";position:absolute;inset:0;background:#dccbbb;clip-path:polygon(0 0,100% 0,50% 62%)}
+.env i{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8364b,#6d1828);color:#f3d9c4;font:italic 30px/56px "Cormorant Garamond",Georgia,serif;box-shadow:0 4px 12px #0007}
+.big{font-size:120px;line-height:1;font-weight:300;color:#e8c9ae;font-variant-numeric:tabular-nums}
+.card{width:100%;padding:14px 0;border-bottom:1px solid #d9b99b33;font-size:23px;font-style:italic}
+.clock{width:100%;border-top:1px solid #d9b99b44;padding-top:18px;font-size:18px;color:#c9b3ac;font-variant-numeric:tabular-nums}
+.clock b{display:block;font-weight:400;font-size:28px;line-height:1.4;color:#f1dccb}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}canvas{display:none}}
 </style></head><body><canvas id="c"></canvas><main id="app"></main>
 <script>
 const MY_USERNAME=""; // твой ник в Telegram без @
@@ -32,31 +33,31 @@ let P=[], timers=[];
 const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function add(t,px,py,vx,vy,g){P.push({t,px,py,vx,vy,g,s:rnd(14,30),life:rnd(120,260)})}
-function burst(n=130){for(let i=0;i<n;i++){const a=rnd(0,7),v=rnd(2,11);add(["💖","🎉","✨","💕","🌸","🥳"][i%6],c.width/2,c.height*.45,Math.cos(a)*v,Math.sin(a)*v-4,.16)}}
+function burst(n=130){for(let i=0;i<n;i++){const a=rnd(0,7),v=rnd(2,11);add(["","","","","",""][i%6],c.width/2,c.height*.45,Math.cos(a)*v,Math.sin(a)*v-4,.16)}}
 (function draw(){x.clearRect(0,0,c.width,c.height);
- if(Math.random()<.08)add(["💗","✨","🤍"][Math.random()*3|0],rnd(0,c.width),c.height+20,rnd(-.3,.3),rnd(-2,-.8),0);
+ if(Math.random()<.04)add(["","",""][Math.random()*3|0],rnd(0,c.width),c.height+20,rnd(-.3,.3),rnd(-2,-.8),0);
  P=P.filter(p=>--p.life>0);
- for(const p of P){p.vy+=p.g;p.px+=p.vx;p.py+=p.vy;x.globalAlpha=Math.min(1,p.life/50);x.font=p.s+"px serif";x.fillText(p.t,p.px,p.py)}
+ for(const p of P){p.vy+=p.g;p.px+=p.vx;p.py+=p.vy;x.globalAlpha=Math.min(1,p.life/50);x.globalAlpha*=.8;x.fillStyle=p.s>22?"#f0d2b0":"#d98a9a";x.beginPath();x.arc(p.px,p.py,p.s/14,0,7);x.fill()}
  requestAnimationFrame(draw)})();
-function fly(){["люблю тебя 💕","моя милая","ты самая красивая","урааааааааа","давай 🥹","моя девочка","спасибо, что ты есть","❤️❤️❤️","знакомы?","навсегда моя"].forEach((t,i)=>setTimeout(()=>{const e=document.createElement("div");e.className="fly";e.textContent=t;e.style.top=rnd(4,90)+"vh";e.style.animationDuration=rnd(3.5,6)+"s";document.body.append(e);e.onanimationend=()=>e.remove()},i*260))}
+function fly(){}
 function el(tag,html,cls){const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;app.append(e);return e}
 let step=0;
 function btn(text,delay=900,fn){timers.push(setTimeout(()=>{el("button",text).onclick=fn||next},delay))}
 function next(){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];step++;app.innerHTML="";scrollTo(0,0);scenes[step]()}
 function shot(title,i,sub,label){el("h1",title);el("img","").src=IMG[i];el("p",sub).style.animationDelay=".5s";btn(label,1800)}
 const scenes=[
-()=>{el("div","💌","env").onclick=()=>{burst(60);next()};el("h1","Лиза, тебе письмо");el("p","Нажми на конвертик")},
-()=>shot("С этого всё началось",0,"17 ноября 2021, 20:34.<br>«Не припоминаю», сказала ты 😏","А дальше?"),
+()=>{el("div","<i>Л</i>","env").onclick=()=>{burst(60);next()};el("h1","Лиза, тебе письмо");el("p","Открой его")},
+()=>shot("С этого всё началось",0,"17 ноября 2021, 20:34.<br>«Не припоминаю», сказала ты","А дальше?"),
 ()=>shot("Заветные цифры",1,"18 ноября, 10:37. Всего через 14 часов ты дала мне номер","Листаем"),
 ()=>{el("h1","А потом прошло…");const n=el("div","0","big");el("p","дней, пока я набирался смелости");let d=0;const t=setInterval(()=>{n.textContent=++d;if(d==134){clearInterval(t);btn("И вот тот вечер",300)}},28);timers.push(t)},
 ()=>shot("31 марта 2022",2,"21:38:52. Короче. Го встречаться","Ждать ответа…"),
-()=>{el("h1","Лиза печатает…");const n=el("div","0:00","big");el("p","самые долгие секунды в моей жизни 🫣");let s=0;const t=setInterval(()=>{n.textContent=Math.floor(++s/60)+":"+String(s%60).padStart(2,"0");if(s==107){clearInterval(t);btn("Открыть ответ 💬",500)}},50);timers.push(t)},
-()=>{burst(220);fly();timers.push(setInterval(()=>burst(50),1400));shot("ОНА СКАЗАЛА ДА!",3,"21:40:39. Спустя 1 минуту 47 секунд я стал самым счастливым","За что я тебя люблю")},
-()=>{el("h1","За что я тебя люблю");const R=["Ты самая красивая и милая 🌸","Самая понимающая и ласковая 🤍","Ты очень добрая 🥹","Моя поддержка и опора 🫂","И за все дни и годы, что мы прожили вместе ♾️"];let i=0;const b=el("button","Ещё причина 💗");b.onclick=()=>{const d=document.createElement("div");d.className="card";d.textContent=R[i++];app.insertBefore(d,b);burst(25);if(i==R.length){b.textContent="И самое главное";b.onclick=next}b.scrollIntoView({behavior:"smooth",block:"nearest"})};b.click()},
-()=>{el("h1","Я люблю тебя, Лиза ❤️");const a=el("div","","clock"),b=el("div","","clock");el("p","И счётчик не остановится");
+()=>{el("h1","Лиза печатает…");const n=el("div","0:00","big");el("p","самые долгие секунды в моей жизни");let s=0;const t=setInterval(()=>{n.textContent=Math.floor(++s/60)+":"+String(s%60).padStart(2,"0");if(s==107){clearInterval(t);btn("Открыть ответ",500)}},50);timers.push(t)},
+()=>{burst(220);fly();timers.push(setInterval(()=>burst(50),1400));shot("Ты сказала «да»",3,"21:40:39. Спустя 1 минуту 47 секунд я стал самым счастливым","За что я тебя люблю")},
+()=>{el("h1","За что я тебя люблю");const R=["Ты самая красивая и милая","Самая понимающая и ласковая","Ты очень добрая","Моя поддержка и опора","И за все дни и годы, что мы прожили вместе"];let i=0;const b=el("button","Ещё причина");b.onclick=()=>{const d=document.createElement("div");d.className="card";d.textContent=R[i++];app.insertBefore(d,b);burst(25);if(i==R.length){b.textContent="И самое главное";b.onclick=next}b.scrollIntoView({behavior:"smooth",block:"nearest"})};b.click()},
+()=>{el("h1","Я люблю тебя, Лиза");const a=el("div","","clock"),b=el("div","","clock");el("p","И счётчик не остановится");
  const tick=()=>{a.innerHTML="Мы вместе<b>"+since("2022-03-31T21:40:39")+"</b>";b.innerHTML="С первого «здарова»<b>"+since("2021-11-17T20:34:00")+"</b>"};tick();timers.push(setInterval(tick,1000));
  burst(200);fly();timers.push(setInterval(fly,6000));
- btn("Я тебя тоже ❤️",1200,()=>{burst(300);fly();if(MY_USERNAME){const u="https://t.me/"+MY_USERNAME;window.Telegram?.WebApp?.initData?Telegram.WebApp.openTelegramLink(u):location.href=u}})}
+ btn("Я тебя тоже",1200,()=>{burst(300);fly();if(MY_USERNAME){const u="https://t.me/"+MY_USERNAME;window.Telegram?.WebApp?.initData?Telegram.WebApp.openTelegramLink(u):location.href=u}})}
 ];
 function w(n,a,b,c){const m=n%100,k=n%10;return n+" "+(m>10&&m<15?c:k==1?a:k>1&&k<5?b:c)}
 // всё считаем по Москве (UTC+3), независимо от настроек телефона
@@ -65,5 +66,46 @@ function since(iso){const s=new Date(iso+"Z"),now=new Date(Date.now()+3*36e5);
  let m=(now.getUTCFullYear()-s.getUTCFullYear())*12+now.getUTCMonth()-s.getUTCMonth();if(plus(m)>now)m--;
  let r=Math.floor((now-plus(m))/1000);
  return w(m/12|0,"год","года","лет")+" "+w(m%12,"месяц","месяца","месяцев")+" "+w(r/86400|0,"день","дня","дней")+"<br>"+w(r/3600%24|0,"час","часа","часов")+" "+w(r/60%60|0,"минута","минуты","минут")+" "+w(r%60,"секунда","секунды","секунд")}
+const fin=scenes[8];
+scenes[8]=()=>{fin();const s=Math.min(c.width,440)/38;for(let i=0;i<110;i++){const t=i/110*6.283;timers.push(setTimeout(()=>P.push({px:c.width/2+16*Math.sin(t)**3*s,py:c.height*.45-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s,vx:0,vy:0,g:0,s:i%2?24:18,life:260}),i*25))}};
 scenes[0]();
-</script></body></html>
+</script><canvas id="party" style="z-index:7"></canvas>
+<div id="da">ДА!</div>
+<style>
+body{background:radial-gradient(100% 70% at 50% 25%,#6b1f45,#1c0a18 75%) fixed #1c0a18}
+#da{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:8;font:italic 400 44vw/1 "Cormorant Garamond",Georgia,serif;color:#ffe2a8;text-shadow:0 0 30px #ffb347,0 0 90px #ff4f8b}
+#da.on{display:grid;animation:da 2.6s forwards}
+@keyframes da{0%{transform:scale(0) rotate(-20deg)}25%{transform:scale(1.25)}40%,75%{transform:scale(1);opacity:1}100%{transform:scale(2.2);opacity:0}}
+h1{color:#ffe9c4;text-shadow:0 0 28px #ff6fa088}
+button{background:linear-gradient(100deg,#ffe2a8,#ff8fb4,#ffe2a8);background-size:200%;color:#3a0d22;border:0;box-shadow:0 0 34px #ff6fa0aa;animation:in 1s both,sh 2.5s linear 1s infinite!important}
+@keyframes sh{to{background-position:200%}}
+</style>
+<script>
+const pc=$("party"),q=pc.getContext("2d"),C=["#ffd76e","#ff5f93","#fff2dc","#c58bff","#ff8a5c","#6ee7d8"];
+let F=[],S=[],R=[],B=[];
+const fit=()=>{pc.width=innerWidth;pc.height=innerHeight};fit();addEventListener("resize",fit);
+const col=()=>C[rnd(0,C.length)|0];
+function cannon(n){for(let i=0;i<n;i++){const l=i%2,v=rnd(9,pc.height/45),a=rnd(.95,1.45);F.push({x:l?-10:pc.width+10,y:pc.height*.85,vx:(l?1:-1)*Math.cos(a)*v,vy:-Math.sin(a)*v,w:rnd(6,12),h:rnd(9,18),r:rnd(0,6),c:col()})}}
+function rain(n){for(let i=0;i<n;i++)F.push({x:rnd(0,pc.width),y:rnd(-pc.height,0),vx:rnd(-1,1),vy:rnd(1,3),w:rnd(6,11),h:rnd(9,16),r:rnd(0,6),c:col()})}
+function rocket(){R.push({x:rnd(.15,.85)*pc.width,y:pc.height,ty:rnd(.1,.45)*pc.height,c:col()})}
+function boom(r){const n=70;for(let i=0;i<n;i++){const a=i/n*6.283,v=i%2?rnd(4,6):rnd(2,3.5);S.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:r.c})}}
+function balloons(n){for(let i=0;i<n;i++)B.push({x:(Math.random()<.5?rnd(.02,.1):rnd(.9,.98))*pc.width,y:pc.height+rnd(40,500),s:rnd(16,32),v:rnd(1,2.4),p:rnd(0,6),c:col()})}
+(function loop(t){q.clearRect(0,0,pc.width,pc.height);
+ for(const b of B){b.y-=b.v;const x=b.x+Math.sin(t/700+b.p)*14,s=b.s,y=b.y;q.globalAlpha=.75;q.fillStyle=b.c;q.beginPath();q.moveTo(x,y+s);q.bezierCurveTo(x-s*1.8,y-s*.2,x-s*.8,y-s*1.5,x,y-s*.5);q.bezierCurveTo(x+s*.8,y-s*1.5,x+s*1.8,y-s*.2,x,y+s);q.fill();q.strokeStyle="#fff6";q.beginPath();q.moveTo(x,y+s);q.quadraticCurveTo(x+9,y+s+20,x,y+s+45);q.stroke()}
+ B=B.filter(b=>b.y>-80);
+ for(const f of F){f.vy=Math.min(f.vy+.22,3.2);f.vx*=.975;f.x+=f.vx+Math.sin(f.r);f.y+=f.vy;f.r+=.14;q.save();q.translate(f.x,f.y);q.rotate(f.r/2);q.scale(1,Math.cos(f.r));q.fillStyle=f.c;q.fillRect(-f.w/2,-f.h/2,f.w,f.h);q.restore()}
+ F=F.filter(f=>f.y<pc.height+30);
+ for(const r of R){r.y-=11;q.fillStyle=r.c;q.fillRect(r.x-2,r.y,4,22);if(r.y<=r.ty){boom(r);r.done=1}}
+ R=R.filter(r=>!r.done);
+ q.globalCompositeOperation="lighter";q.lineWidth=2.5;
+ for(const s of S){s.x+=s.vx;s.y+=s.vy;s.vx*=.97;s.vy=s.vy*.97+.06;s.l-=.012;q.globalAlpha=Math.max(s.l,0);q.strokeStyle=s.c;q.beginPath();q.moveTo(s.x,s.y);q.lineTo(s.x-s.vx*4,s.y-s.vy*4);q.stroke()}
+ S=S.filter(s=>s.l>0);q.globalAlpha=1;q.lineWidth=1;q.globalCompositeOperation="source-over";
+ requestAnimationFrame(loop)})(0);
+const old=next;
+next=function(){old();
+ if(step<6)cannon(step==1?160:50);
+ if(step==6){$("da").className="on";navigator.vibrate?.([150,80,150,80,400]);cannon(350);rain(150);balloons(25);for(let i=0;i<6;i++)setTimeout(rocket,i*250);timers.push(setInterval(rocket,450),setInterval(()=>cannon(90),2200),setInterval(()=>balloons(5),1500))}
+ if(step==7)rain(90);
+ if(step==8){cannon(220);balloons(10);timers.push(setInterval(rocket,900),setInterval(()=>rain(25),1000),setInterval(()=>balloons(3),1600))}};
+</script>
+</body></html>
